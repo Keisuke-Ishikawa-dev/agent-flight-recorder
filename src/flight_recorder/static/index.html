@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agent Flight Recorder</title>
+  <meta name="description" content="Local trace investigation and deterministic replay for AI-agent workflows.">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header><a class="brand" href="/"><span class="mark">AF</span><span>Agent Flight Recorder<small>LOCAL OBSERVABILITY</small></span></a><div class="health"><i></i> Recorder online</div></header>
+  <main>
+    <aside>
+      <div class="aside-title"><span>RECENT RUNS</span><button id="refresh" title="Refresh">↻</button></div>
+      <div id="runs" class="runs"><div class="empty">No traces recorded</div></div>
+    </aside>
+    <section class="workspace">
+      <div id="welcome" class="welcome"><div class="radar"><span></span><span></span><span></span><b></b></div><p>TRACE INVESTIGATION CONSOLE</p><h1>See what your agent<br>actually did.</h1><p class="lead">Record every model decision and tool call. Find risky behavior, replay the exact workflow, and compare what changed.</p><code>flight-recorder-demo</code></div>
+      <div id="detail" hidden>
+        <div class="run-head"><div><div class="eyebrow"><span id="run-status"></span><span id="run-id"></span></div><h1 id="run-name"></h1><div id="tags" class="tags"></div></div><div class="actions"><button id="analyze">Analyze risk</button><button id="replay" class="primary">Replay run</button></div></div>
+        <div id="metrics" class="metrics"></div>
+        <nav class="tabs"><button class="active" data-tab="trace">Trace</button><button data-tab="findings">Findings <span id="finding-count">0</span></button><button data-tab="compare">Compare</button><button data-tab="payload">Run payload</button></nav>
+        <div id="trace" class="tab active"><div class="trace-layout"><div><div class="panel-title">EXECUTION TIMELINE <span id="duration"></span></div><div id="spans" class="spans"></div></div><div id="inspector" class="inspector"><div class="empty">Select a span to inspect its payload</div></div></div></div>
+        <div id="findings" class="tab"></div><div id="compare" class="tab"></div><div id="payload" class="tab"></div>
+      </div>
+    </section>
+  </main>
+  <div id="toast"></div><script src="/static/app.js"></script>
+</body></html>

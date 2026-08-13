@@ -1,0 +1,10 @@
+services:
+  recorder:
+    build: .
+    ports:
+      - "8070:8070"
+    volumes:
+      - recorder-data:/app/data
+    restart: unless-stopped
+volumes:
+  recorder-data:
